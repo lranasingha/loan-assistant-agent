@@ -45,8 +45,8 @@ from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import RunnableParallel
-from langchain_ollama import ChatOllama
 
+from app.agent.factory import create_llm_integration
 from app.agent.prompt import LOAN_ASSISTANT_SYSTEM_PROMPT
 from app.ingestion.vector_store import get_vector_store
 
@@ -101,12 +101,8 @@ def get_rag_chain():
         search_kwargs={"k": 4},
     )
 
-    # ── 2. LLM: local llama3.1:8b via Ollama ───────────────────────────
-    llm = ChatOllama(
-        model=llm_model,
-        base_url=ollama_base_url,
-        temperature=0,   # 0 = deterministic / factual answers
-    )
+    # ── 2. LLM: instantiated via Factory ───────────────────────────
+    llm = create_llm_integration(temperature=0.0)
 
     # ── 3. Prompt template ─────────────────────────────────────────────
     prompt = ChatPromptTemplate.from_messages(

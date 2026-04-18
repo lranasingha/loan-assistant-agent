@@ -26,7 +26,8 @@ from pathlib import Path
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_ollama import OllamaEmbeddings
+
+from app.agent.factory import create_embeddings_integration
 
 logger = logging.getLogger(__name__)
 
@@ -56,10 +57,7 @@ def get_vector_store(
     Returns:
         A Chroma vector store instance ready for querying or adding docs.
     """
-    embeddings = OllamaEmbeddings(
-        model=embedding_model,
-        base_url=ollama_base_url,
-    )
+    embeddings = create_embeddings_integration()
 
     store = Chroma(
         collection_name=COLLECTION_NAME,
