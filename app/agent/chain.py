@@ -43,7 +43,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import RunnableParallel
 from langchain_ollama import ChatOllama
 
@@ -112,18 +112,21 @@ def get_rag_chain():
     prompt = ChatPromptTemplate.from_messages(
         [
             ("system", LOAN_ASSISTANT_SYSTEM_PROMPT),
+            MessagesPlaceholder(variable_name="chat_history"),
             ("human", "{input}"),
         ]
     )
 
     # ── 4. LCEL chain (pipe notation) ──────────────────────────────────
     # RunnableParallel runs two branches in parallel from the raw {"input": question} dict:
-    #   "context"  → extract question string, retrieve docs from Chroma
-    #   "input"    → passthrough the question string unchanged for the prompt
+    #   "context"      → extract question string, retrieve docs from Chroma
+    #   "input"        → passthrough the question string unchanged for the prompt
+    #   "chat_history" → passthrough the history array unchanged
     retrieval_chain = RunnableParallel(
         {
             "context": (lambda x: x["input"]) | retriever,
             "input": lambda x: x["input"],
+            "chat_history": lambda x: x.get("chat_history", []),
         }
     )
 
@@ -131,6 +134,7 @@ def get_rag_chain():
         {
             "context": lambda x: _format_docs(x["context"]),
             "input": lambda x: x["input"],
+            "chat_history": lambda x: x["chat_history"],
         }
         | prompt
         | llm

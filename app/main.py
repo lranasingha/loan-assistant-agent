@@ -27,9 +27,15 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from app.agent.chain import get_rag_chain  # imported at module level — enables mocking
-
+# Configure standard logging to output to the console
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    datefmt="%H:%M:%S",
+)
 logger = logging.getLogger(__name__)
+
+from app.agent.chain import get_rag_chain  # imported at module level — enables mocking
 
 app = FastAPI(
     title="Business Loan Assistant API",
@@ -49,6 +55,10 @@ class ChatRequest(BaseModel):
         min_length=1,
         description="The question from the credit applicant.",
         examples=["What documents do I need to apply for a business loan?"],
+    )
+    chat_history: list[dict[str, str]] = Field(
+        default_factory=list,
+        description="List of past messages in the format [{'role': 'user'|'assistant', 'content': '...'}]"
     )
 
 
@@ -88,7 +98,17 @@ def chat(request: ChatRequest) -> Any:
     """
     try:
         chain = get_rag_chain()
-        result = chain.invoke({"input": request.question})
+        
+        # Convert frontend message format to Langchain tuple format
+        langchain_history = []
+        for msg in request.chat_history:
+            role = "human" if msg.get("role") == "user" else "assistant"
+            langchain_history.append((role, msg.get("content", "")))
+
+        result = chain.invoke({
+            "input": request.question,
+            "chat_history": langchain_history
+        })
 
         # Extract source metadata from retrieved context documents
         sources: list[SourceDocument] = []

@@ -16,11 +16,13 @@ the user's question that tell the LLM:
   - HOW to respond  (structured, professional, cite sources)
 
 The {context} and {input} placeholders are filled in at runtime by Langchain:
-  - {context}  ← the retrieved document chunks from ChromaDB
-  - {input}    ← the user's actual question
+  - {context}       ← the retrieved document chunks from ChromaDB
+  - {chat_history}  ← past messages in this conversation
+  - {input}         ← the user's latest question
 
 This is called "prompt engineering" and it's the primary control mechanism
 for steering LLM behaviour safely in a production system.
+
 ─────────────────────────────────────────────────────────────────────
 """
 
