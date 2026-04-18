@@ -1,0 +1,47 @@
+BUSINESS LOAN PRODUCTS - OVERVIEW
+
+== Small Business Term Loan ==
+Loan Amount: £10,000 to £250,000
+Repayment Term: 1 to 5 years
+Interest Rate: From 6.9% APR (fixed)
+Purpose: Working capital, equipment, inventory, expansion
+
+Eligibility:
+- Business must be trading for at least 2 years
+- Minimum annual turnover of £100,000
+- UK-registered business
+- Director/owner personal guarantee required for loans above £50,000
+
+== Commercial Property Loan ==
+Loan Amount: £100,000 to £2,000,000
+Repayment Term: 5 to 25 years
+Interest Rate: From 4.5% APR (variable)
+Purpose: Purchasing or refinancing commercial property
+
+Eligibility:
+- Business trading for at least 3 years
+- Minimum annual turnover of £500,000
+- Property must be in England, Scotland or Wales
+- LTV (Loan-to-Value) must not exceed 70%
+
+== Invoice Finance ==
+Advance Rate: Up to 90% of eligible invoices
+Fee: From 1.5% per month
+Purpose: Improve cash flow by unlocking money tied up in unpaid invoices
+
+Eligibility:
+- Business must invoice other businesses (B2B only)
+- Minimum monthly invoicing of £20,000
+- No outstanding county court judgements (CCJs)
+
+== Start-Up Loan (Government-Backed) ==
+Loan Amount: £500 to £25,000
+Repayment Term: 1 to 5 years
+Interest Rate: 6% APR (fixed)
+Purpose: Any legitimate business purpose for a new or early-stage business
+
+Eligibility:
+- Trading for less than 36 months
+- Based in the UK
+- Aged 18 or over
+- Includes free mentoring support for 12 months
