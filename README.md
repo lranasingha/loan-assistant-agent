@@ -75,7 +75,7 @@ To run the test suite:
 
 ---
 
-## 🚀 Switching to Production (AWS Bedrock)
+## 🚀 Switching to AWS Bedrock
 
 The application has been explicitly decoupled using **The Factory Pattern** so that the underlying models can be swapped out without altering our business or RAG logic.
 
